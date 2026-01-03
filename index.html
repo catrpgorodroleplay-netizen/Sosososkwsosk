@@ -1,0 +1,2262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft RP Форум</title>
+    <style>
+        :root {
+            --mc-dark: #1a1a2e;
+            --mc-blue: #16213e;
+            --mc-accent: #0f3460;
+            --mc-green: #1abc9c;
+            --mc-red: #e74c3c;
+            --mc-gold: #f39c12;
+            --mc-purple: #9b59b6;
+            --mc-text: #ecf0f1;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--mc-dark) 0%, var(--mc-blue) 100%);
+            color: var(--mc-text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+        
+        /* Навигация */
+        .navbar {
+            background: rgba(15, 52, 96, 0.95);
+            padding: 15px 20px;
+            border-bottom: 3px solid var(--mc-green);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--mc-green);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Кнопки */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+            margin: 5px;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, var(--mc-green) 0%, #16a085 100%);
+            color: white;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, var(--mc-red) 0%, #c0392b 100%);
+            color: white;
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, var(--mc-gold) 0%, #d35400 100%);
+            color: white;
+        }
+        
+        .btn-info {
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 14px;
+        }
+        
+        /* Вкладки */
+        .tabs {
+            display: flex;
+            background: rgba(15, 52, 96, 0.8);
+            border-bottom: 2px solid rgba(27, 188, 156, 0.3);
+            padding: 0 20px;
+            overflow-x: auto;
+        }
+        
+        .tab {
+            padding: 15px 25px;
+            background: none;
+            border: none;
+            color: var(--mc-text);
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            white-space: nowrap;
+            font-size: 16px;
+        }
+        
+        .tab.active {
+            color: var(--mc-green);
+            border-bottom-color: var(--mc-green);
+            background: rgba(27, 188, 156, 0.1);
+        }
+        
+        .tab:hover {
+            background: rgba(27, 188, 156, 0.1);
+        }
+        
+        /* Контент вкладок */
+        .tab-content {
+            display: none;
+            padding: 25px;
+            min-height: 500px;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Карточки */
+        .card {
+            background: rgba(15, 52, 96, 0.6);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--mc-green);
+            transition: all 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(27, 188, 156, 0.2);
+        }
+        
+        .admin-card {
+            background: linear-gradient(135deg, rgba(231, 76, 60, 0.1) 0%, rgba(22, 33, 62, 0.9) 100%);
+            border-left: 4px solid var(--mc-red);
+        }
+        
+        .report-card {
+            background: rgba(243, 156, 18, 0.1);
+            border-left: 4px solid var(--mc-gold);
+        }
+        
+        .application-card {
+            background: rgba(155, 89, 182, 0.1);
+            border-left: 4px solid var(--mc-purple);
+        }
+        
+        .user-card {
+            background: rgba(52, 152, 219, 0.1);
+            border-left: 4px solid #3498db;
+        }
+        
+        .post-title {
+            color: var(--mc-green);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        
+        .post-content {
+            color: #b2bec3;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .post-meta {
+            color: #95a5a6;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(149, 165, 166, 0.2);
+        }
+        
+        /* Значки */
+        .badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-block;
+            margin: 2px;
+        }
+        
+        .badge-admin { background: linear-gradient(135deg, #e74c3c, #c0392b); color: white; }
+        .badge-vip { background: linear-gradient(135deg, #FFD700, #FFA500); color: #000; }
+        .badge-moderator { background: linear-gradient(135deg, #3498db, #2980b9); color: white; }
+        .badge-builder { background: linear-gradient(135deg, #2ecc71, #27ae60); color: white; }
+        .badge-programmer { background: linear-gradient(135deg, #9b59b6, #8e44ad); color: white; }
+        .badge-leader { background: linear-gradient(135deg, #e67e22, #d35400); color: white; }
+        .badge-governor { background: linear-gradient(135deg, #1abc9c, #16a085); color: white; }
+        .badge-user { background: rgba(149, 165, 166, 0.3); color: var(--mc-text); }
+        .badge-banned { background: linear-gradient(135deg, #2c3e50, #34495e); color: white; }
+        
+        /* Формы */
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            background: rgba(22, 33, 62, 0.9);
+            border: 1px solid rgba(27, 188, 156, 0.5);
+            color: var(--mc-text);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--mc-green);
+            box-shadow: 0 0 0 3px rgba(27, 188, 156, 0.25);
+        }
+        
+        /* Модальные окна */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: var(--mc-dark);
+            border: 2px solid var(--mc-green);
+            border-radius: 15px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--mc-green);
+            padding-bottom: 10px;
+        }
+        
+        .close {
+            background: none;
+            border: none;
+            color: var(--mc-text);
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Уведомления */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 8px;
+            color: white;
+            z-index: 3000;
+            animation: slideIn 0.3s ease;
+            max-width: 300px;
+        }
+        
+        .toast.success { background: #2ecc71; }
+        .toast.error { background: #e74c3c; }
+        .toast.info { background: #3498db; }
+        .toast.warning { background: #f39c12; }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        /* Статистика */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: rgba(15, 52, 96, 0.6);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--mc-green);
+            margin-bottom: 5px;
+        }
+        
+        /* Действия */
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        
+        /* Комментарии */
+        .comment {
+            background: rgba(22, 33, 62, 0.9);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 3px solid var(--mc-green);
+        }
+        
+        /* Загрузка */
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .spinner {
+            border: 4px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top: 4px solid var(--mc-green);
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .tabs { padding: 0 10px; }
+            .tab { padding: 10px 15px; font-size: 14px; }
+            .tab-content { padding: 15px; }
+            .modal-content { width: 95%; padding: 20px; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+        }
+        
+        /* Утилиты */
+        .hidden { display: none !important; }
+        .text-center { text-align: center; }
+        .mt-2 { margin-top: 10px; }
+        .mt-3 { margin-top: 15px; }
+        .mt-4 { margin-top: 20px; }
+        .mb-2 { margin-bottom: 10px; }
+        .mb-3 { margin-bottom: 15px; }
+        .mb-4 { margin-bottom: 20px; }
+        .d-flex { display: flex; }
+        .justify-between { justify-content: space-between; }
+        .align-center { align-items: center; }
+        .gap-2 { gap: 10px; }
+        .w-100 { width: 100%; }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="logo">
+            <span style="font-size: 28px;">⛏️</span>
+            MC RP Форум
+        </div>
+        <div id="userInfo" class="hidden">
+            <span id="userNickname" class="badge badge-user"></span>
+            <button class="btn btn-danger ml-2" onclick="logout()">Выйти</button>
+        </div>
+        <button id="loginBtn" class="btn btn-success" onclick="showLoginModal()">Войти</button>
+    </nav>
+    
+    <!-- Вкладки -->
+    <div class="tabs">
+        <button class="tab active" onclick="showTab('forum')">Форум</button>
+        <button class="tab" onclick="showTab('reports')" id="reportsTab">Жалобы</button>
+        <button class="tab" onclick="showTab('applications')" id="applicationsTab">Заявки</button>
+        <button class="tab" onclick="showTab('profile')" id="profileTab">Профиль</button>
+        <button class="tab" id="adminTab" style="display:none;" onclick="showTab('admin')">Админ-панель</button>
+    </div>
+    
+    <!-- Контент -->
+    <div class="container">
+        <!-- Форум -->
+        <div id="forum" class="tab-content active">
+            <div class="loading" id="postsLoading">
+                <div class="spinner"></div>
+                <p>Загрузка постов...</p>
+            </div>
+            <div id="postsContainer"></div>
+        </div>
+        
+        <!-- Жалобы -->
+        <div id="reports" class="tab-content">
+            <div class="card">
+                <h3>📢 Подать жалобу</h3>
+                <select class="form-control" id="reportType">
+                    <option value="player">На игрока</option>
+                    <option value="post">На пост</option>
+                    <option value="comment">На комментарий</option>
+                    <option value="other">Другое</option>
+                </select>
+                <input type="text" class="form-control" id="reportTarget" placeholder="Ник игрока или ID поста">
+                <textarea class="form-control" id="reportReason" rows="4" placeholder="Подробное описание причины жалобы..."></textarea>
+                <textarea class="form-control" id="reportEvidence" rows="2" placeholder="Доказательства (скриншоты, видео, свидетели)..."></textarea>
+                <button class="btn btn-warning w-100" onclick="submitReport()">Отправить жалобу</button>
+            </div>
+            
+            <div class="card mt-4">
+                <h4>📋 Мои жалобы</h4>
+                <div id="myReportsContainer">
+                    <p class="text-center">Загрузка ваших жалоб...</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Заявки -->
+        <div id="applications" class="tab-content">
+            <div class="card">
+                <h3>📄 Подать заявку</h3>
+                <select class="form-control" id="applicationPosition">
+                    <option value="moderator">Модератор</option>
+                    <option value="builder">Билдер</option>
+                    <option value="programmer">Программист</option>
+                    <option value="tech_admin">Технический администратор</option>
+                    <option value="leader_opg_razezd">Лидер ОПГ "Разъезд"</option>
+                    <option value="leader_opg_universam">Лидер ОПГ "Универсам"</option>
+                    <option value="governor">Губернатор</option>
+                </select>
+                <textarea class="form-control" id="applicationText" rows="5" placeholder="Расскажите о себе, вашем опыте и почему вы подходите на эту должность..."></textarea>
+                <textarea class="form-control" id="applicationExperience" rows="3" placeholder="Ваш опыт в данной области..."></textarea>
+                <button class="btn btn-success w-100" onclick="submitApplication()">Подать заявку</button>
+            </div>
+            
+            <div class="card mt-4">
+                <h4>📋 Мои заявки</h4>
+                <div id="myApplicationsContainer">
+                    <p class="text-center">Загрузка ваших заявок...</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Профиль -->
+        <div id="profile" class="tab-content">
+            <div class="card">
+                <h3>👤 Мой профиль</h3>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="profileReputation">100</div>
+                        <div>Репутация</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="profilePosts">0</div>
+                        <div>Постов</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="profileComments">0</div>
+                        <div>Комментариев</div>
+                    </div>
+                </div>
+                
+                <div id="profileRoles" class="mb-3">
+                    <h4>Мои роли:</h4>
+                    <div id="rolesList"></div>
+                </div>
+                
+                <h4 class="mt-4">✏️ Редактировать профиль</h4>
+                <input type="text" class="form-control" id="profileNickname" placeholder="Новый никнейм">
+                <input type="password" class="form-control" id="profilePassword" placeholder="Новый пароль">
+                <input type="password" class="form-control" id="profilePasswordConfirm" placeholder="Подтвердите пароль">
+                <button class="btn btn-success w-100" onclick="updateProfile()">Сохранить изменения</button>
+            </div>
+        </div>
+        
+        <!-- Админ панель (ТОЛЬКО ДЛЯ АДМИНОВ) -->
+        <div id="admin" class="tab-content">
+            <div class="card admin-card">
+                <h3>👑 АДМИН-ПАНЕЛЬ</h3>
+                <p class="mb-4">Добро пожаловать в панель управления форумом!</p>
+                
+                <!-- Статистика -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalUsers">0</div>
+                        <div>Пользователей</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalPosts">0</div>
+                        <div>Постов</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="pendingReports">0</div>
+                        <div>Жалоб</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="pendingApps">0</div>
+                        <div>Заявок</div>
+                    </div>
+                </div>
+                
+                <!-- Быстрые действия -->
+                <div class="action-buttons mb-4">
+                    <button class="btn btn-success" onclick="showCreatePostModal()">📝 Создать пост</button>
+                    <button class="btn btn-primary" onclick="loadAllUsers()">👥 Управление пользователями</button>
+                    <button class="btn btn-warning" onclick="loadAdminReports()">📢 Управление жалобами</button>
+                    <button class="btn btn-info" onclick="loadAdminApplications()">📄 Управление заявками</button>
+                </div>
+                
+                <!-- Поиск пользователей -->
+                <div class="card mb-4">
+                    <h4>🔍 Поиск пользователей</h4>
+                    <div class="d-flex gap-2">
+                        <input type="text" class="form-control" id="searchUser" placeholder="Введите никнейм...">
+                        <button class="btn btn-primary" onclick="searchUsers()">Найти</button>
+                    </div>
+                </div>
+                
+                <!-- Контейнеры для админ данных -->
+                <div id="adminUsersContainer" class="mb-4"></div>
+                <div id="adminReportsContainer" class="mb-4"></div>
+                <div id="adminApplicationsContainer" class="mb-4"></div>
+                <div id="adminPostsContainer"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Модальные окна -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🔐 Вход / Регистрация</h3>
+                <button class="close" onclick="hideLoginModal()">×</button>
+            </div>
+            <input type="text" class="form-control" id="loginNickname" placeholder="Никнейм">
+            <input type="password" class="form-control" id="loginPassword" placeholder="Пароль">
+            <div id="loginError" class="hidden" style="color:#e74c3c; margin-bottom:15px;"></div>
+            <div class="d-flex gap-2">
+                <button class="btn btn-primary" style="flex:1;" onclick="login()">Войти</button>
+                <button class="btn btn-success" style="flex:1;" onclick="register()">Регистрация</button>
+                <button class="btn btn-danger" style="flex:1;" onclick="hideLoginModal()">Отмена</button>
+            </div>
+            <div class="mt-3 text-center">
+                <small> форум уникальньного RP проекта под названием <strong>CatCityRP</strong></small>
+            </div>
+        </div>
+    </div>
+    
+    <div id="createPostModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📝 Создать пост</h3>
+                <button class="close" onclick="hideCreatePostModal()">×</button>
+            </div>
+            <input type="text" class="form-control" id="postTitle" placeholder="Заголовок поста">
+            <select class="form-control" id="postCategory">
+                <option value="Новости">📰 Новости сервера</option>
+                <option value="Объявление">📢 Важное объявление</option>
+                <option value="Обновление">🔄 Обновление сервера</option>
+                <option value="Правила">📜 Правила</option>
+                <option value="Событие">🎉 Событие</option>
+                <option value="Обсуждение">💬 Обсуждение</option>
+            </select>
+            <textarea class="form-control" id="postContent" rows="6" placeholder="Содержание поста..."></textarea>
+            <div class="d-flex align-center mb-3">
+                <input type="checkbox" id="pinPost" style="margin-right:10px;">
+                <label for="pinPost">📌 Закрепить пост</label>
+            </div>
+            <button class="btn btn-success w-100" onclick="createPost()">Опубликовать</button>
+        </div>
+    </div>
+    
+    <!-- Модальное окно редактирования пользователя -->
+    <div id="editUserModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>👤 Редактировать пользователя</h3>
+                <button class="close" onclick="hideEditUserModal()">×</button>
+            </div>
+            <input type="hidden" id="editUserId">
+            <input type="text" class="form-control" id="editUserNickname" placeholder="Никнейм">
+            <input type="number" class="form-control" id="editUserReputation" placeholder="Репутация">
+            <input type="text" class="form-control" id="editUserEmail" placeholder="Email">
+            
+            <div class="mb-3">
+                <h4>Роли:</h4>
+                <div class="d-flex flex-wrap gap-2">
+                    <label><input type="checkbox" id="editIsAdmin"> Админ</label>
+                    <label><input type="checkbox" id="editIsVip"> VIP</label>
+                    <label><input type="checkbox" id="editIsModerator"> Модератор</label>
+                    <label><input type="checkbox" id="editIsBuilder"> Билдер</label>
+                    <label><input type="checkbox" id="editIsProgrammer"> Программист</label>
+                    <label><input type="checkbox" id="editIsBanned"> Забанен</label>
+                </div>
+            </div>
+            
+            <textarea class="form-control" id="editBanReason" rows="2" placeholder="Причина бана (если баните)"></textarea>
+            
+            <div class="action-buttons">
+                <button class="btn btn-success" onclick="saveUserChanges()">💾 Сохранить</button>
+                <button class="btn btn-danger" onclick="deleteUserAccount()">🗑️ Удалить аккаунт</button>
+                <button class="btn btn-warning" onclick="toggleUserBan()">🔒 Бан/Разбан</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // ========== КОНФИГУРАЦИЯ ==========
+        const SUPABASE_URL = 'https://fhyadptpdnsgulpqcmmk.supabase.co';
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZoeWFkcHRwZG5zZ3VscHFjbW1rIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjcyNjcyOTcsImV4cCI6MjA4Mjg0MzI5N30.J0Rs8-K1RpvBQGKcHF6Cs6vMX1LUhcuBxFU6BX8dZtQ';
+        
+        let currentUser = null;
+        let currentPostId = null;
+        let editingUserId = null;
+        
+        // ========== CORE: Fetch API для Supabase ==========
+        async function supabaseRequest(endpoint, method = 'GET', data = null, params = {}) {
+            try {
+                let url = `${SUPABASE_URL}/rest/v1/${endpoint}`;
+                
+                if (Object.keys(params).length > 0) {
+                    const queryParams = new URLSearchParams();
+                    Object.entries(params).forEach(([key, value]) => {
+                        if (value !== undefined && value !== null) {
+                            queryParams.append(key, value);
+                        }
+                    });
+                    url += `?${queryParams.toString()}`;
+                }
+                
+                const options = {
+                    method,
+                    headers: {
+                        'apikey': SUPABASE_KEY,
+                        'Authorization': `Bearer ${SUPABASE_KEY}`,
+                        'Content-Type': 'application/json',
+                        'Prefer': 'return=representation'
+                    }
+                };
+                
+                if (data) {
+                    options.body = JSON.stringify(data);
+                }
+                
+                const response = await fetch(url, options);
+                
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`HTTP ${response.status}: ${errorText || response.statusText}`);
+                }
+                
+                if (method === 'DELETE' && response.status === 204) {
+                    return { success: true, data: null };
+                }
+                
+                const result = await response.json().catch(() => null);
+                return { success: true, data: result };
+                
+            } catch (error) {
+                console.error('Supabase request error:', error);
+                return { success: false, error: error.message };
+            }
+        }
+        
+        // ========== ХЕШИРОВАНИЕ ==========
+        async function hashPassword(password) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(password);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+        
+        // ========== УТИЛИТЫ ==========
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+        
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        function formatDate(dateString) {
+            try {
+                const date = new Date(dateString);
+                const now = new Date();
+                const diff = now - date;
+                
+                if (diff < 60000) return 'только что';
+                if (diff < 3600000) return `${Math.floor(diff / 60000)} мин назад`;
+                if (diff < 86400000) return date.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+                
+                return date.toLocaleDateString('ru-RU');
+            } catch (e) {
+                return 'недавно';
+            }
+        }
+        
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.getElementById(tabName).classList.add('active');
+            document.querySelector(`.tab[onclick="showTab('${tabName}')"]`).classList.add('active');
+            
+            // Загружаем данные при переключении
+            if (tabName === 'reports' && currentUser) {
+                loadMyReports();
+            } else if (tabName === 'applications' && currentUser) {
+                loadMyApplications();
+            } else if (tabName === 'admin' && currentUser && currentUser.is_admin) {
+                loadAdminData();
+            }
+        }
+        
+        // ========== АВТОРИЗАЦИЯ ==========
+        async function login() {
+            const nickname = document.getElementById('loginNickname').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const errorEl = document.getElementById('loginError');
+            
+            errorEl.classList.add('hidden');
+            
+            if (!nickname || !password) {
+                errorEl.textContent = 'Заполните все поля';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+            
+            try {
+                const result = await supabaseRequest('players', 'GET', null, {
+                    select: '*',
+                    nickname: `eq.${nickname}`
+                });
+                
+                if (!result.success || !result.data || result.data.length === 0) {
+                    errorEl.textContent = 'Пользователь не найден';
+                    errorEl.classList.remove('hidden');
+                    return;
+                }
+                
+                const user = result.data[0];
+                const passwordHash = await hashPassword(password);
+                
+                if (passwordHash !== user.password_hash) {
+                    errorEl.textContent = 'Неверный пароль';
+                    errorEl.classList.remove('hidden');
+                    return;
+                }
+                
+                if (user.is_banned) {
+                    errorEl.textContent = 'Аккаунт заблокирован. Причина: ' + (user.ban_reason || 'не указана');
+                    errorEl.classList.remove('hidden');
+                    return;
+                }
+                
+                currentUser = user;
+                localStorage.setItem('mc_forum_session', JSON.stringify({
+                    userId: user.id,
+                    timestamp: Date.now()
+                }));
+                
+                updateUI();
+                hideLoginModal();
+                showToast(`Добро пожаловать, ${user.nickname}!`, 'success');
+                
+                await supabaseRequest('players', 'PATCH', {
+                    last_login: new Date().toISOString()
+                }, {
+                    id: `eq.${user.id}`
+                });
+                
+            } catch (error) {
+                errorEl.textContent = `Ошибка: ${error.message}`;
+                errorEl.classList.remove('hidden');
+            }
+        }
+        
+        async function register() {
+            const nickname = document.getElementById('loginNickname').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const errorEl = document.getElementById('loginError');
+            
+            errorEl.classList.add('hidden');
+            
+            if (!nickname || !password) {
+                errorEl.textContent = 'Заполните все поля';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+            
+            if (nickname.length < 3) {
+                errorEl.textContent = 'Никнейм должен быть от 3 символов';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+            
+            if (password.length < 6) {
+                errorEl.textContent = 'Пароль должен быть от 6 символов';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+            
+            try {
+                const passwordHash = await hashPassword(password);
+                const isAdmin = nickname.toUpperCase() === 'CREATE';
+                
+                const userData = {
+                    nickname,
+                    password_hash: passwordHash,
+                    created_at: new Date().toISOString(),
+                    last_login: new Date().toISOString(),
+                    reputation: isAdmin ? 1000 : 100
+                };
+                
+                if (isAdmin) {
+                    userData.is_admin = true;
+                    userData.is_vip = true;
+                    userData.is_moderator = true;
+                }
+                
+                const result = await supabaseRequest('players', 'POST', [userData]);
+                
+                if (!result.success) {
+                    if (result.error.includes('23505')) {
+                        errorEl.textContent = 'Этот никнейм уже занят';
+                    } else {
+                        errorEl.textContent = `Ошибка регистрации: ${result.error}`;
+                    }
+                    errorEl.classList.remove('hidden');
+                    return;
+                }
+                
+                currentUser = result.data[0];
+                localStorage.setItem('mc_forum_session', JSON.stringify({
+                    userId: currentUser.id,
+                    timestamp: Date.now()
+                }));
+                
+                updateUI();
+                hideLoginModal();
+                showToast(isAdmin ? 
+                    '✅ Регистрация успешна! Вы получили права администратора!' : 
+                    '✅ Регистрация успешна! Добро пожаловать!', 'success');
+                
+            } catch (error) {
+                errorEl.textContent = `Ошибка: ${error.message}`;
+                errorEl.classList.remove('hidden');
+            }
+        }
+        
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('mc_forum_session');
+            updateUI();
+            showToast('Вы вышли из системы', 'info');
+        }
+        
+        // ========== UI ОБНОВЛЕНИЕ ==========
+        function updateUI() {
+            const userInfo = document.getElementById('userInfo');
+            const loginBtn = document.getElementById('loginBtn');
+            const adminTab = document.getElementById('adminTab');
+            
+            if (currentUser) {
+                userInfo.classList.remove('hidden');
+                const nicknameEl = document.getElementById('userNickname');
+                nicknameEl.textContent = currentUser.nickname;
+                
+                // Устанавливаем значок
+                nicknameEl.className = 'badge ';
+                if (currentUser.is_admin) nicknameEl.classList.add('badge-admin');
+                else if (currentUser.is_vip) nicknameEl.classList.add('badge-vip');
+                else if (currentUser.is_moderator) nicknameEl.classList.add('badge-moderator');
+                else if (currentUser.is_builder) nicknameEl.classList.add('badge-builder');
+                else if (currentUser.is_programmer) nicknameEl.classList.add('badge-programmer');
+                else if (currentUser.is_leader_opg_razezd) nicknameEl.classList.add('badge-leader');
+                else if (currentUser.is_leader_opg_universam) nicknameEl.classList.add('badge-leader');
+                else if (currentUser.is_governor) nicknameEl.classList.add('badge-governor');
+                else if (currentUser.is_banned) nicknameEl.classList.add('badge-banned');
+                else nicknameEl.classList.add('badge-user');
+                
+                loginBtn.textContent = 'Выйти';
+                loginBtn.onclick = logout;
+                
+                // Показываем вкладки
+                document.getElementById('reportsTab').style.display = 'block';
+                document.getElementById('applicationsTab').style.display = 'block';
+                document.getElementById('profileTab').style.display = 'block';
+                
+                // Показываем админ-панель ТОЛЬКО админам
+                if (currentUser.is_admin) {
+                    adminTab.style.display = 'block';
+                } else {
+                    adminTab.style.display = 'none';
+                    // Если обычный пользователь на админке - переключаем на форум
+                    if (document.getElementById('admin').classList.contains('active')) {
+                        showTab('forum');
+                    }
+                }
+                
+                loadProfileData();
+                loadPosts();
+                
+            } else {
+                userInfo.classList.add('hidden');
+                loginBtn.textContent = 'Войти';
+                loginBtn.onclick = showLoginModal;
+                
+                document.getElementById('reportsTab').style.display = 'none';
+                document.getElementById('applicationsTab').style.display = 'none';
+                document.getElementById('profileTab').style.display = 'none';
+                adminTab.style.display = 'none';
+                
+                showTab('forum');
+            }
+        }
+        
+        // ========== ПРОФИЛЬ ==========
+        async function loadProfileData() {
+            if (!currentUser) return;
+            
+            try {
+                // Считаем посты
+                const postsResult = await supabaseRequest('posts', 'GET', null, {
+                    select: 'count',
+                    author_id: `eq.${currentUser.id}`
+                });
+                
+                // Считаем комментарии
+                const commentsResult = await supabaseRequest('comments', 'GET', null, {
+                    select: 'count',
+                    author_id: `eq.${currentUser.id}`
+                });
+                
+                document.getElementById('profileReputation').textContent = currentUser.reputation || 100;
+                document.getElementById('profilePosts').textContent = postsResult.success ? postsResult.data[0].count : 0;
+                document.getElementById('profileComments').textContent = commentsResult.success ? commentsResult.data[0].count : 0;
+                document.getElementById('profileNickname').value = currentUser.nickname;
+                
+                // Показываем роли
+                const rolesList = document.getElementById('rolesList');
+                const roles = [];
+                
+                if (currentUser.is_admin) roles.push('<span class="badge badge-admin">Админ</span>');
+                if (currentUser.is_vip) roles.push('<span class="badge badge-vip">VIP</span>');
+                if (currentUser.is_moderator) roles.push('<span class="badge badge-moderator">Модератор</span>');
+                if (currentUser.is_builder) roles.push('<span class="badge badge-builder">Билдер</span>');
+                if (currentUser.is_programmer) roles.push('<span class="badge badge-programmer">Программист</span>');
+                if (currentUser.is_leader_opg_razezd) roles.push('<span class="badge badge-leader">Лидер ОПГ "Разъезд"</span>');
+                if (currentUser.is_leader_opg_universam) roles.push('<span class="badge badge-leader">Лидер ОПГ "Универсам"</span>');
+                if (currentUser.is_governor) roles.push('<span class="badge badge-governor">Губернатор</span>');
+                if (currentUser.is_banned) roles.push('<span class="badge badge-banned">Забанен</span>');
+                
+                if (roles.length > 0) {
+                    rolesList.innerHTML = roles.join(' ');
+                } else {
+                    rolesList.innerHTML = '<span class="badge badge-user">Пользователь</span>';
+                }
+                
+            } catch (error) {
+                console.error('Error loading profile:', error);
+            }
+        }
+        
+        async function updateProfile() {
+            if (!currentUser) return;
+            
+            const nickname = document.getElementById('profileNickname').value.trim();
+            const password = document.getElementById('profilePassword').value;
+            const passwordConfirm = document.getElementById('profilePasswordConfirm').value;
+            
+            if (password && password !== passwordConfirm) {
+                showToast('Пароли не совпадают', 'error');
+                return;
+            }
+            
+            try {
+                const updates = {};
+                if (nickname && nickname !== currentUser.nickname) {
+                    updates.nickname = nickname;
+                }
+                if (password) {
+                    updates.password_hash = await hashPassword(password);
+                }
+                
+                if (Object.keys(updates).length === 0) {
+                    showToast('Нет изменений для сохранения', 'info');
+                    return;
+                }
+                
+                const result = await supabaseRequest('players', 'PATCH', updates, {
+                    id: `eq.${currentUser.id}`
+                });
+                
+                if (result.success) {
+                    // Обновляем текущего пользователя
+                    const userResult = await supabaseRequest('players', 'GET', null, {
+                        select: '*',
+                        id: `eq.${currentUser.id}`
+                    });
+                    
+                    if (userResult.success && userResult.data.length > 0) {
+                        currentUser = userResult.data[0];
+                        localStorage.setItem('mc_forum_session', JSON.stringify({
+                            userId: currentUser.id,
+                            timestamp: Date.now()
+                        }));
+                        updateUI();
+                    }
+                    
+                    showToast('Профиль успешно обновлен!', 'success');
+                    document.getElementById('profilePassword').value = '';
+                    document.getElementById('profilePasswordConfirm').value = '';
+                }
+                
+            } catch (error) {
+                showToast(`Ошибка: ${error.message}`, 'error');
+            }
+        }
+        
+        // ========== ПОСТЫ ==========
+        async function loadPosts() {
+            try {
+                document.getElementById('postsLoading').classList.remove('hidden');
+                const postsContainer = document.getElementById('postsContainer');
+                postsContainer.innerHTML = '';
+                
+                const result = await supabaseRequest('posts', 'GET', null, {
+                    select: '*,players(*)',
+                    order: 'is_pinned.desc,created_at.desc',
+                    limit: 50
+                });
+                
+                if (!result.success) {
+                    postsContainer.innerHTML = '<div class="card text-center">Ошибка загрузки постов</div>';
+                    return;
+                }
+                
+                document.getElementById('postsLoading').classList.add('hidden');
+                
+                if (!result.data || result.data.length === 0) {
+                    postsContainer.innerHTML = '<div class="card text-center">Пока нет постов</div>';
+                    return;
+                }
+                
+                result.data.forEach(post => {
+                    const author = post.players || {};
+                    const postElement = document.createElement('div');
+                    postElement.className = 'card';
+                    postElement.innerHTML = `
+                        <div class="d-flex justify-between align-center mb-2">
+                            <div>
+                                <span class="badge" style="background:rgba(27,188,156,0.2);color:#1abc9c;">
+                                    ${post.category || 'Обсуждение'}
+                                </span>
+                                ${post.is_pinned ? '<span class="badge" style="background:rgba(243,156,18,0.3);color:#f39c12;">📌 Закреплено</span>' : ''}
+                            </div>
+                            <small>${formatDate(post.created_at)}</small>
+                        </div>
+                        <h3 class="post-title">${escapeHtml(post.title)}</h3>
+                        <div class="post-content">${escapeHtml(post.content.substring(0, 300))}${post.content.length > 300 ? '...' : ''}</div>
+                        <div class="post-meta">
+                            <div>
+                                <button class="btn btn-primary btn-sm" onclick="showComments('${post.id}')">
+                                    💬 Комментарии
+                                </button>
+                                ${currentUser && currentUser.is_admin ? `
+                                    <button class="btn btn-danger btn-sm" onclick="deletePost('${post.id}')">
+                                        🗑️ Удалить
+                                    </button>
+                                    <button class="btn btn-warning btn-sm" onclick="togglePinPost('${post.id}', ${post.is_pinned})">
+                                        ${post.is_pinned ? '📌 Открепить' : '📌 Закрепить'}
+                                    </button>
+                                ` : ''}
+                            </div>
+                            <div>
+                                <span class="badge ${getUserBadgeClass(author)}">
+                                    ${escapeHtml(author.nickname || 'Неизвестно')}
+                                </span>
+                            </div>
+                        </div>
+                        <div id="comments-${post.id}" class="mt-3 hidden"></div>
+                    `;
+                    postsContainer.appendChild(postElement);
+                });
+                
+            } catch (error) {
+                console.error('Error loading posts:', error);
+                showToast('Ошибка загрузки постов', 'error');
+            }
+        }
+        
+        function getUserBadgeClass(user) {
+            if (user.is_admin) return 'badge-admin';
+            if (user.is_vip) return 'badge-vip';
+            if (user.is_moderator) return 'badge-moderator';
+            if (user.is_builder) return 'badge-builder';
+            if (user.is_programmer) return 'badge-programmer';
+            if (user.is_leader_opg_razezd) return 'badge-leader';
+            if (user.is_leader_opg_universam) return 'badge-leader';
+            if (user.is_governor) return 'badge-governor';
+            if (user.is_banned) return 'badge-banned';
+            return 'badge-user';
+        }
+        
+        // ========== ЖАЛОБЫ ==========
+        async function submitReport() {
+            if (!currentUser) {
+                showToast('Войдите для отправки жалобы', 'error');
+                return;
+            }
+            
+            const type = document.getElementById('reportType').value;
+            const target = document.getElementById('reportTarget').value.trim();
+            const reason = document.getElementById('reportReason').value.trim();
+            const evidence = document.getElementById('reportEvidence').value.trim();
+            
+            if (!target || !reason) {
+                showToast('Заполните цель и причину жалобы', 'error');
+                return;
+            }
+            
+            try {
+                const reportData = {
+                    reporter_id: currentUser.id,
+                    type: type,
+                    reason: reason,
+                    target_name: target,
+                    evidence: evidence || null,
+                    status: 'pending',
+                    created_at: new Date().toISOString()
+                };
+                
+                const result = await supabaseRequest('reports', 'POST', [reportData]);
+                
+                if (result.success) {
+                    showToast('Жалоба успешно отправлена!', 'success');
+                    document.getElementById('reportTarget').value = '';
+                    document.getElementById('reportReason').value = '';
+                    document.getElementById('reportEvidence').value = '';
+                    loadMyReports();
+                }
+            } catch (error) {
+                showToast(`Ошибка: ${error.message}`, 'error');
+            }
+        }
+        
+        async function loadMyReports() {
+            if (!currentUser) return;
+            
+            try {
+                const container = document.getElementById('myReportsContainer');
+                container.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+                
+                const result = await supabaseRequest('reports', 'GET', null, {
+                    select: '*',
+                    reporter_id: `eq.${currentUser.id}`,
+                    order: 'created_at.desc'
+                });
+                
+                if (!result.success || !result.data || result.data.length === 0) {
+                    container.innerHTML = '<p class="text-center">У вас нет отправленных жалоб</p>';
+                    return;
+                }
+                
+                container.innerHTML = '';
+                result.data.forEach(report => {
+                    const reportElement = document.createElement('div');
+                    reportElement.className = 'report-card mb-3';
+                    
+                    let statusBadge = '';
+                    if (report.status === 'pending') statusBadge = '<span class="badge badge-warning">Ожидание</span>';
+                    else if (report.status === 'resolved') statusBadge = '<span class="badge badge-success">Решено</span>';
+                    else statusBadge = '<span class="badge badge-danger">Отклонено</span>';
+                    
+                    reportElement.innerHTML = `
+                        <div class="d-flex justify-between align-center mb-2">
+                            <strong>${getReportTypeText(report.type)}</strong>
+                            ${statusBadge}
+                        </div>
+                        <p><strong>На кого:</strong> ${escapeHtml(report.target_name)}</p>
+                        <p><strong>Причина:</strong> ${escapeHtml(report.reason.substring(0, 100))}${report.reason.length > 100 ? '...' : ''}</p>
+                        ${report.evidence ? `<p><strong>Доказательства:</strong> ${escapeHtml(report.evidence.substring(0, 80))}${report.evidence.length > 80 ? '...' : ''}</p>` : ''}
+                        ${report.admin_notes ? `<p class="text-info"><strong>Ответ админа:</strong> ${escapeHtml(report.admin_notes)}</p>` : ''}
+                        <small class="text-muted">${formatDate(report.created_at)}</small>
+                    `;
+                    container.appendChild(reportElement);
+                });
+                
+            } catch (error) {
+                console.error('Error loading reports:', error);
+                document.getElementById('myReportsContainer').innerHTML = '<p class="text-center error">Ошибка загрузки</p>';
+            }
+        }
+        
+        function getReportTypeText(type) {
+            const types = {
+                'player': '👤 На игрока',
+                'post': '📝 На пост',
+                'comment': '💬 На комментарий',
+                'other': '❓ Другое'
+            };
+            return types[type] || type;
+        }
+        
+        // ========== ЗАЯВКИ ==========
+        async function submitApplication() {
+            if (!currentUser) {
+                showToast('Войдите для подачи заявки', 'error');
+                return;
+            }
+            
+            const position = document.getElementById('applicationPosition').value;
+            const text = document.getElementById('applicationText').value.trim();
+            const experience = document.getElementById('applicationExperience').value.trim();
+            
+            if (!text) {
+                showToast('Введите текст заявки', 'error');
+                return;
+            }
+            
+            try {
+                const appData = {
+                    applicant_id: currentUser.id,
+                    position: position,
+                    application_text: text,
+                    experience: experience || null,
+                    status: 'pending',
+                    created_at: new Date().toISOString()
+                };
+                
+                const result = await supabaseRequest('applications', 'POST', [appData]);
+                
+                if (result.success) {
+                    showToast('Заявка успешно подана!', 'success');
+                    document.getElementById('applicationText').value = '';
+                    document.getElementById('applicationExperience').value = '';
+                    loadMyApplications();
+                }
+            } catch (error) {
+                showToast(`Ошибка: ${error.message}`, 'error');
+            }
+        }
+        
+        async function loadMyApplications() {
+            if (!currentUser) return;
+            
+            try {
+                const container = document.getElementById('myApplicationsContainer');
+                container.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+                
+                const result = await supabaseRequest('applications', 'GET', null, {
+                    select: '*',
+                    applicant_id: `eq.${currentUser.id}`,
+                    order: 'created_at.desc'
+                });
+                
+                if (!result.success || !result.data || result.data.length === 0) {
+                    container.innerHTML = '<p class="text-center">У вас нет активных заявок</p>';
+                    return;
+                }
+                
+                container.innerHTML = '';
+                result.data.forEach(app => {
+                    const appElement = document.createElement('div');
+                    appElement.className = 'application-card mb-3';
+                    
+                    let statusBadge = '';
+                    if (app.status === 'pending') statusBadge = '<span class="badge badge-warning">Ожидание</span>';
+                    else if (app.status === 'accepted') statusBadge = '<span class="badge badge-success">Принято</span>';
+                    else statusBadge = '<span class="badge badge-danger">Отклонено</span>';
+                    
+                    appElement.innerHTML = `
+                        <div class="d-flex justify-between align-center mb-2">
+                            <strong>${getPositionText(app.position)}</strong>
+                            ${statusBadge}
+                        </div>
+                        <p>${escapeHtml(app.application_text.substring(0, 100))}${app.application_text.length > 100 ? '...' : ''}</p>
+                        ${app.experience ? `<p><small>Опыт: ${escapeHtml(app.experience.substring(0, 80))}${app.experience.length > 80 ? '...' : ''}</small></p>` : ''}
+                        ${app.decision_reason ? `<p class="text-info"><small>Решение: ${escapeHtml(app.decision_reason)}</small></p>` : ''}
+                        <small class="text-muted">${formatDate(app.created_at)}</small>
+                    `;
+                    container.appendChild(appElement);
+                });
+                
+            } catch (error) {
+                console.error('Error loading applications:', error);
+                container.innerHTML = '<p class="text-center error">Ошибка загрузки</p>';
+            }
+        }
+        
+        function getPositionText(position) {
+            const positions = {
+                'moderator': '👮 Модератор',
+                'builder': '🏗️ Билдер',
+                'programmer': '💻 Программист',
+                'tech_admin': '🔧 Тех. Админ',
+                'leader_opg_razezd': '⚔️ Лидер ОПГ "Разъезд"',
+                'leader_opg_universam': '⚔️ Лидер ОПГ "Универсам"',
+                'governor': '👑 Губернатор'
+            };
+            return positions[position] || position;
+        }
+        
+        // ========== АДМИН ПАНЕЛЬ ==========
+        async function loadAdminData() {
+            if (!currentUser || !currentUser.is_admin) {
+                showToast('Доступ запрещен', 'error');
+                showTab('forum');
+                return;
+            }
+            
+            try {
+                // Статистика
+                const usersResult = await supabaseRequest('players', 'GET', null, {
+                    select: 'count'
+                });
+                
+                const postsResult = await supabaseRequest('posts', 'GET', null, {
+                    select: 'count'
+                });
+                
+                const reportsResult = await supabaseRequest('reports', 'GET', null, {
+                    select: 'count',
+                    status: 'eq.pending'
+                });
+                
+                const appsResult = await supabaseRequest('applications', 'GET', null, {
+                    select: 'count',
+                    status: 'eq.pending'
+                });
+                
+                document.getElementById('totalUsers').textContent = usersResult.success ? usersResult.data[0].count : 0;
+                document.getElementById('totalPosts').textContent = postsResult.success ? postsResult.data[0].count : 0;
+                document.getElementById('pendingReports').textContent = reportsResult.success ? reportsResult.data[0].count : 0;
+                document.getElementById('pendingApps').textContent = appsResult.success ? appsResult.data[0].count : 0;
+                
+            } catch (error) {
+                console.error('Error loading admin data:', error);
+            }
+        }
+        
+        async function loadAllUsers() {
+            if (!currentUser || !currentUser.is_admin) return;
+            
+            try {
+                const container = document.getElementById('adminUsersContainer');
+                container.innerHTML = '<h4>👥 Все пользователи:</h4><div class="loading"><div class="spinner"></div></div>';
+                
+                const result = await supabaseRequest('players', 'GET', null, {
+                    select: '*',
+                    order: 'created_at.desc',
+                    limit: 100
+                });
+                
+                if (!result.success || !result.data) {
+                    container.innerHTML = '<p class="text-center error">Ошибка загрузки</p>';
+                    return;
+                }
+                
+                container.innerHTML = '<h4>👥 Все пользователи (' + result.data.length + '):</h4>';
+                
+                result.data.forEach(user => {
+                    const userElement = document.createElement('div');
+                    userElement.className = 'user-card mb-3';
+                    
+                    const roles = [];
+                    if (user.is_admin) roles.push('<span class="badge badge-admin btn-sm">Админ</span>');
+                    if (user.is_vip) roles.push('<span class="badge badge-vip btn-sm">VIP</span>');
+                    if (user.is_moderator) roles.push('<span class="badge badge-moderator btn-sm">Модератор</span>');
+                    if (user.is_builder) roles.push('<span class="badge badge-builder btn-sm">Билдер</span>');
+                    if (user.is_programmer) roles.push('<span class="badge badge-programmer btn-sm">Программист</span>');
+                    if (user.is_leader_opg_razezd) roles.push('<span class="badge badge-leader btn-sm">Лидер Разъезд</span>');
+                    if (user.is_leader_opg_universam) roles.push('<span class="badge badge-leader btn-sm">Лидер Универсам</span>');
+                    if (user.is_governor) roles.push('<span class="badge badge-governor btn-sm">Губернатор</span>');
+                    if (user.is_banned) roles.push('<span class="badge badge-banned btn-sm">Забанен</span>');
+                    
+                    userElement.innerHTML = `
+                        <div class="d-flex justify-between align-center">
+                            <div style="flex:1;">
+                                <strong>${escapeHtml(user.nickname)}</strong>
+                                <div class="small">${user.email || 'нет email'} | Репутация: ${user.reputation}</div>
+                                <div class="small mt-1">${roles.join(' ')}</div>
+                                <div class="small text-muted">Зарегистрирован: ${formatDate(user.created_at)}</div>
+                            </div>
+                            <div class="action-buttons">
+                                <button class="btn btn-primary btn-sm" onclick="editUser('${user.id}')">
+                                    ✏️ Редактировать
+                                </button>
+                                <button class="btn btn-danger btn-sm" onclick="confirmDeleteUser('${user.id}', '${escapeHtml(user.nickname)}')">
+                                    🗑️ Удалить
+                                </button>
+                                <button class="btn btn-warning btn-sm" onclick="toggleUserBan('${user.id}', ${user.is_banned})">
+                                    ${user.is_banned ? '🔓 Разбанить' : '🔒 Забанить'}
+                                </button>
+                                ${!user.is_admin ? `
+                                    <button class="btn btn-success btn-sm" onclick="makeAdmin('${user.id}')">
+                                        👑 Сделать админом
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(userElement);
+                });
+                
+            } catch (error) {
+                console.error('Error loading users:', error);
+                container.innerHTML = '<p class="text-center error">Ошибка загрузки пользователей</p>';
+            }
+        }
+        
+        async function searchUsers() {
+            if (!currentUser || !currentUser.is_admin) return;
+            
+            const query = document.getElementById('searchUser').value.trim();
+            if (!query) {
+                loadAllUsers();
+                return;
+            }
+            
+            try {
+                const container = document.getElementById('adminUsersContainer');
+                container.innerHTML = '<h4>🔍 Результаты поиска:</h4><div class="loading"><div class="spinner"></div></div>';
+                
+                const result = await supabaseRequest('players', 'GET', null, {
+                    select: '*',
+                    nickname: `ilike.%${query}%`,
+                    order: 'nickname.asc'
+                });
+                
+                if (!result.success || !result.data || result.data.length === 0) {
+                    container.innerHTML = '<p class="text-center">Пользователи не найдены</p>';
+                    return;
+                }
+                
+                container.innerHTML = '<h4>🔍 Результаты поиска (' + result.data.length + '):</h4>';
+                
+                result.data.forEach(user => {
+                    const userElement = document.createElement('div');
+                    userElement.className = 'user-card mb-3';
+                    
+                    const roles = [];
+                    if (user.is_admin) roles.push('<span class="badge badge-admin btn-sm">Админ</span>');
+                    if (user.is_vip) roles.push('<span class="badge badge-vip btn-sm">VIP</span>');
+                    if (user.is_moderator) roles.push('<span class="badge badge-moderator btn-sm">Модератор</span>');
+                    if (user.is_builder) roles.push('<span class="badge badge-builder btn-sm">Билдер</span>');
+                    if (user.is_programmer) roles.push('<span class="badge badge-programmer btn-sm">Программист</span>');
+                    if (user.is_banned) roles.push('<span class="badge badge-banned btn-sm">Забанен</span>');
+                    
+                    userElement.innerHTML = `
+                        <div class="d-flex justify-between align-center">
+                            <div style="flex:1;">
+                                <strong>${escapeHtml(user.nickname)}</strong>
+                                <div class="small">${user.email || 'нет email'} | Репутация: ${user.reputation}</div>
+                                <div class="small mt-1">${roles.join(' ')}</div>
+                            </div>
+                            <div class="action-buttons">
+                                <button class="btn btn-primary btn-sm" onclick="editUser('${user.id}')">
+                                    ✏️
+                                </button>
+                                <button class="btn btn-danger btn-sm" onclick="confirmDeleteUser('${user.id}', '${escapeHtml(user.nickname)}')">
+                                    🗑️
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(userElement);
+                });
+                
+            } catch (error) {
+                console.error('Error searching users:', error);
+                container.innerHTML = '<p class="text-center error">Ошибка поиска</p>';
+            }
+        }
+        
+        async function loadAdminReports() {
+            if (!currentUser || !currentUser.is_admin) return;
+            
+            try {
+                const container = document.getElementById('adminReportsContainer');
+                container.innerHTML = '<h4>📢 Все жалобы:</h4><div class="loading"><div class="spinner"></div></div>';
+                
+                const result = await supabaseRequest('reports', 'GET', null, {
+                    select: '*,players!reports_reporter_id_fkey(nickname)',
+                    order: 'created_at.desc',
+                    limit: 50
+                });
+                
+                if (!result.success || !result.data) {
+                    container.innerHTML = '<p class="text-center error">Ошибка загрузки</p>';
+                    return;
+                }
+                
+                container.innerHTML = '<h4>📢 Все жалобы (' + result.data.length + '):</h4>';
+                
+                if (result.data.length === 0) {
+                    container.innerHTML += '<p class="text-center">Нет жалоб</p>';
+                    return;
+                }
+                
+                result.data.forEach(report => {
+                    const reporter = report.players || {};
+                    const reportElement = document.createElement('div');
+                    reportElement.className = 'report-card mb-3';
+                    
+                    let statusBadge = '';
+                    let statusButtons = '';
+                    
+                    if (report.status === 'pending') {
+                        statusBadge = '<span class="badge badge-warning">Ожидание</span>';
+                        statusButtons = `
+                            <button class="btn btn-success btn-sm" onclick="updateReportStatus('${report.id}', 'resolved')">
+                                ✅ Решено
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="updateReportStatus('${report.id}', 'rejected')">
+                                ❌ Отклонить
+                            </button>
+                        `;
+                    } else if (report.status === 'resolved') {
+                        statusBadge = '<span class="badge badge-success">Решено</span>';
+                    } else {
+                        statusBadge = '<span class="badge badge-danger">Отклонено</span>';
+                    }
+                    
+                    reportElement.innerHTML = `
+                        <div class="d-flex justify-between align-center mb-2">
+                            <div>
+                                <strong>${getReportTypeText(report.type)}</strong>
+                                <div class="small">От: ${escapeHtml(reporter.nickname || 'Неизвестно')}</div>
+                            </div>
+                            ${statusBadge}
+                        </div>
+                        <p><strong>На кого/что:</strong> ${escapeHtml(report.target_name)}</p>
+                        <p><strong>Причина:</strong> ${escapeHtml(report.reason)}</p>
+                        ${report.evidence ? `<p><strong>Доказательства:</strong> ${escapeHtml(report.evidence)}</p>` : ''}
+                        ${report.admin_notes ? `<p class="text-info"><strong>Ответ админа:</strong> ${escapeHtml(report.admin_notes)}</p>` : ''}
+                        <small class="text-muted">${formatDate(report.created_at)}</small>
+                        <div class="action-buttons mt-2">
+                            ${statusButtons}
+                            <button class="btn btn-danger btn-sm" onclick="deleteReport('${report.id}')">
+                                🗑️ Удалить
+                            </button>
+                        </div>
+                    `;
+                    container.appendChild(reportElement);
+                });
+                
+            } catch (error) {
+                console.error('Error loading admin reports:', error);
+                container.innerHTML = '<p class="text-center error">Ошибка загрузки жалоб</p>';
+            }
+        }
+        
+        async function loadAdminApplications() {
+            if (!currentUser || !currentUser.is_admin) return;
+            
+            try {
+                const container = document.getElementById('adminApplicationsContainer');
+                container.innerHTML = '<h4>📄 Все заявки:</h4><div class="loading"><div class="spinner"></div></div>';
+                
+                const result = await supabaseRequest('applications', 'GET', null, {
+                    select: '*,players!applications_applicant_id_fkey(nickname)',
+                    order: 'created_at.desc',
+                    limit: 50
+                });
+                
+                if (!result.success || !result.data) {
+                    container.innerHTML = '<p class="text-center error">Ошибка загрузки</p>';
+                    return;
+                }
+                
+                container.innerHTML = '<h4>📄 Все заявки (' + result.data.length + '):</h4>';
+                
+                if (result.data.length === 0) {
+                    container.innerHTML += '<p class="text-center">Нет заявок</p>';
+                    return;
+                }
+                
+                result.data.forEach(app => {
+                    const applicant = app.players || {};
+                    const appElement = document.createElement('div');
+                    appElement.className = 'application-card mb-3';
+                    
+                    let statusBadge = '';
+                    let statusButtons = '';
+                    
+                    if (app.status === 'pending') {
+                        statusBadge = '<span class="badge badge-warning">Ожидание</span>';
+                        statusButtons = `
+                            <button class="btn btn-success btn-sm" onclick="updateApplicationStatus('${app.id}', 'accepted')">
+                                ✅ Принять
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="updateApplicationStatus('${app.id}', 'rejected')">
+                                ❌ Отклонить
+                            </button>
+                        `;
+                    } else if (app.status === 'accepted') {
+                        statusBadge = '<span class="badge badge-success">Принято</span>';
+                    } else {
+                        statusBadge = '<span class="badge badge-danger">Отклонено</span>';
+                    }
+                    
+                    appElement.innerHTML = `
+                        <div class="d-flex justify-between align-center mb-2">
+                            <div>
+                                <strong>${getPositionText(app.position)}</strong>
+                                <div class="small">От: ${escapeHtml(applicant.nickname || 'Неизвестно')}</div>
+                            </div>
+                            ${statusBadge}
+                        </div>
+                        <p><strong>Текст заявки:</strong> ${escapeHtml(app.application_text)}</p>
+                        ${app.experience ? `<p><strong>Опыт:</strong> ${escapeHtml(app.experience)}</p>` : ''}
+                        ${app.decision_reason ? `<p class="text-info"><strong>Причина решения:</strong> ${escapeHtml(app.decision_reason)}</p>` : ''}
+                        <small class="text-muted">${formatDate(app.created_at)}</small>
+                        <div class="action-buttons mt-2">
+                            ${statusButtons}
+                            <button class="btn btn-danger btn-sm" onclick="deleteApplication('${app.id}')">
+                                🗑️ Удалить
+                            </button>
+                        </div>
+                    `;
+                    container.appendChild(appElement);
+                });
+                
+            } catch (error) {
+                console.error('Error loading admin applications:', error);
+                container.innerHTML = '<p class="text-center error">Ошибка загрузки заявок</p>';
+            }
+        }
+        
+        // ========== АДМИН ФУНКЦИИ ==========
+        async function makeAdmin(userId) {
+            if (!currentUser || !currentUser.is_admin) return;
+            
+            if (!confirm('Выдать этому пользователю права администратора?')) return;
+            
+            try {
+                const result = await supabaseRequest('players', 'PATCH', {
+                    is_admin: true,
+                    is_vip: true,
+                    is_moderator: true,
+                    reputation: 1000
+                }, {
+                    id: `eq.${userId}`
+                });
+                
+                if (result.success) {
+                    showToast('Пользователь стал администратором', 'success');
+                    loadAllUsers();
+                }
+            } catch (error) {
+                showToast(`Ошибка: ${error.message}`, 'error');
+            }
+        }
+        
+        async function toggleUserBan(userId, isBanned) {
+            if (!currentUser || !currentUser.is_admin) return;
+            
+            const action = isBanned ? 'разблокировать' : 'заблокировать';
+            const reason = prompt(`Введите причину для ${action} пользователя:`);
+            if (reason === null) return;
+            
+            try {
+                const result = await supabaseRequest('players', 'PATCH', {
+                    is_banned: !isBanned,
+                    ban_reason: !isBanned ? reason : null
+                }, {
+                    id: `eq.${userId}`
+                });
+                
+                if (result.success) {
+                    showToast(`Пользователь ${action}`, 'success');
+                    loadAllUsers();
+                }
+            } catch (error) {
+                showToast(`Ошибка: ${error.message}`, 'error');
+            }
+        }
+        
+        function confirmDeleteUser(userId, nickname) {
+            if (!currentUser || !currentUser.is_admin) return;
+            
+            if (confirm(`ВЫ УВЕРЕНЫ, ЧТО ХОТИТЕ УДАЛИТЬ ПОЛЬЗОВАТЕЛЯ "${nickname}"?\n\nЭто удалит ВСЕ его посты, комментарии, жалобы и заявки!`)) {
+                deleteUserAccount(userId);
+            }
+        }
+        
+        async function deleteUserAccount(userId) {
+            if (!currentUser || !currentUser.is_admin) return;
+            
+            try {
+                // Сначала удаляем все связанные данные пользователя
+                await supabaseRequest('reports', 'DELETE', null, {
+                    reporter_id: `eq.${userId}`
+                });
+                
+                await supabaseRequest('applications', 'DELETE', null, {
+                    applicant_id: `eq.${userId}`
+                });
+                
+                // Затем удаляем комментарии пользователя
+                await supabaseRequest('comments', 'DELETE', null, {
+                    author_id: `eq.${userId}`
+                });
+                
+                // Затем удаляем посты пользователя
+                await supabaseRequest('posts', 'DELETE', null, {
+                    author_id: `eq.${userId}`
+                });
+                
+                // Наконец удаляем самого пользователя
+                const result = await supabaseRequest('players', 'DELETE', null, {
+                    id: `eq.${userId}`
+                });
+                
+                if (result.success) {
+                    showToast('Пользователь и все его данные удалены', 'success');
+                    loadAllUsers();
+                    
+                    // Если удалили текущего пользователя - выходим
+                    if (currentUser && currentUser.id === userId) {
+                        logout();
+                    }
+                }
+            } catch (error) {
+                showToast(`Ошибка удаления: ${error.message}`, 'error');
+            }
+        }
+        
+        async function updateReportStatus(reportId, status) {
+            if (!currentUser || !currentUser.is_admin) return;
+            
+            const note = prompt('Введите комментарий к решению:');
+            if (note === null) return;
+            
+            try {
+                const result = await supabaseRequest('reports', 'PATCH', {
+                    status: status,
+                    admin_notes: note || null,
+                    resolved_at: new Date().toISOString()
+                }, {
+                    id: `eq.${reportId}`
+                });
+                
+                if (result.success) {
+                    showToast('Статус жалобы обновлен', 'success');
+                    loadAdminReports();
+                }
+            } catch (error) {
+                showToast(`Ошибка: ${error.message}`, 'error');
+            }
+        }
+        
+        async function deleteReport(reportId) {
+            if (!currentUser || !currentUser.is_admin) return;
+            
+            if (confirm('Удалить эту жалобу?')) {
+                try {
+                    const result = await supabaseRequest('reports', 'DELETE', null, {
+                        id: `eq.${reportId}`
+                    });
+                    
+                    if (result.success) {
+                        showToast('Жалоба удалена', 'success');
+                        loadAdminReports();
+                    }
+                } catch (error) {
+                    showToast(`Ошибка: ${error.message}`, 'error');
+                }
+            }
+        }
+        
+        async function updateApplicationStatus(appId, status) {
+            if (!currentUser || !currentUser.is_admin) return;
+            
+            const reason = prompt(`Введите причину ${status === 'accepted' ? 'принятия' : 'отклонения'}:`);
+            if (reason === null) return;
+            
+            try {
+                // Получаем данные заявки
+                const appResult = await supabaseRequest('applications', 'GET', null, {
+                    select: 'applicant_id,position',
+                    id: `eq.${appId}`
+                });
+                
+                if (!appResult.success || !appResult.data || appResult.data.length === 0) {
+                    throw new Error('Заявка не найдена');
+                }
+                
+                const app = appResult.data[0];
+                
+                // Если заявка принята, обновляем статус пользователя
+                if (status === 'accepted') {
+                    const playerUpdates = {};
+                    if (app.position === 'leader_opg_razezd') playerUpdates.is_leader_opg_razezd = true;
+                    else if (app.position === 'leader_opg_universam') playerUpdates.is_leader_opg_universam = true;
+                    else if (app.position === 'governor') playerUpdates.is_governor = true;
+                    else if (app.position === 'tech_admin') playerUpdates.is_tech_admin = true;
+                    else if (app.position === 'moderator') playerUpdates.is_moderator = true;
+                    else if (app.position === 'builder') playerUpdates.is_builder = true;
+                    else if (app.position === 'programmer') playerUpdates.is_programmer = true;
+                    
+                    if (Object.keys(playerUpdates).length > 0) {
+                        await supabaseRequest('players', 'PATCH', playerUpdates, {
+                            id: `eq.${app.applicant_id}`
+                        });
+                    }
+                }
+                
+                // Обновляем статус заявки
+                const result = await supabaseRequest('applications', 'PATCH', {
+                    status: status,
+                    decision_reason: reason || null,
+                    updated_at: new Date().toISOString()
+                }, {
+                    id: `eq.${appId}`
+                });
+                
+                if (result.success) {
+                    showToast(`Заявка ${status === 'accepted' ? 'принята' : 'отклонена'}`, 'success');
+                    loadAdminApplications();
+                }
+            } catch (error) {
+                showToast(`Ошибка: ${error.message}`, 'error');
+            }
+        }
+        
+        async function deleteApplication(appId) {
+            if (!currentUser || !currentUser.is_admin) return;
+            
+            if (confirm('Удалить эту заявку?')) {
+                try {
+                    const result = await supabaseRequest('applications', 'DELETE', null, {
+                        id: `eq.${appId}`
+                    });
+                    
+                    if (result.success) {
+                        showToast('Заявка удалена', 'success');
+                        loadAdminApplications();
+                    }
+                } catch (error) {
+                    showToast(`Ошибка: ${error.message}`, 'error');
+                }
+            }
+        }
+        
+        async function deletePost(postId) {
+            if (!currentUser || !currentUser.is_admin) return;
+            
+            if (confirm('Удалить этот пост? Все комментарии также будут удалены.')) {
+                try {
+                    const result = await supabaseRequest('posts', 'DELETE', null, {
+                        id: `eq.${postId}`
+                    });
+                    
+                    if (result.success) {
+                        showToast('Пост удален', 'success');
+                        loadPosts();
+                    }
+                } catch (error) {
+                    showToast(`Ошибка: ${error.message}`, 'error');
+                }
+            }
+        }
+        
+        async function togglePinPost(postId, isPinned) {
+            if (!currentUser || !currentUser.is_admin) return;
+            
+            try {
+                const result = await supabaseRequest('posts', 'PATCH', {
+                    is_pinned: !isPinned
+                }, {
+                    id: `eq.${postId}`
+                });
+                
+                if (result.success) {
+                    showToast(`Пост ${!isPinned ? 'закреплен' : 'откреплен'}`, 'success');
+                    loadPosts();
+                }
+            } catch (error) {
+                showToast(`Ошибка: ${error.message}`, 'error');
+            }
+        }
+        
+        // ========== РЕДАКТИРОВАНИЕ ПОЛЬЗОВАТЕЛЯ ==========
+        async function editUser(userId) {
+            if (!currentUser || !currentUser.is_admin) return;
+            
+            try {
+                const result = await supabaseRequest('players', 'GET', null, {
+                    select: '*',
+                    id: `eq.${userId}`
+                });
+                
+                if (!result.success || !result.data || result.data.length === 0) {
+                    showToast('Пользователь не найден', 'error');
+                    return;
+                }
+                
+                const user = result.data[0];
+                editingUserId = userId;
+                
+                document.getElementById('editUserId').value = userId;
+                document.getElementById('editUserNickname').value = user.nickname;
+                document.getElementById('editUserReputation').value = user.reputation;
+                document.getElementById('editUserEmail').value = user.email || '';
+                document.getElementById('editIsAdmin').checked = user.is_admin;
+                document.getElementById('editIsVip').checked = user.is_vip;
+                document.getElementById('editIsModerator').checked = user.is_moderator;
+                document.getElementById('editIsBuilder').checked = user.is_builder;
+                document.getElementById('editIsProgrammer').checked = user.is_programmer;
+                document.getElementById('editIsBanned').checked = user.is_banned;
+                document.getElementById('editBanReason').value = user.ban_reason || '';
+                
+                document.getElementById('editUserModal').classList.add('active');
+                
+            } catch (error) {
+                showToast(`Ошибка: ${error.message}`, 'error');
+            }
+        }
+        
+        function hideEditUserModal() {
+            document.getElementById('editUserModal').classList.remove('active');
+            editingUserId = null;
+        }
+        
+        async function saveUserChanges() {
+            if (!currentUser || !currentUser.is_admin || !editingUserId) return;
+            
+            try {
+                const updates = {
+                    nickname: document.getElementById('editUserNickname').value.trim(),
+                    reputation: parseInt(document.getElementById('editUserReputation').value) || 100,
+                    email: document.getElementById('editUserEmail').value.trim() || null,
+                    is_admin: document.getElementById('editIsAdmin').checked,
+                    is_vip: document.getElementById('editIsVip').checked,
+                    is_moderator: document.getElementById('editIsModerator').checked,
+                    is_builder: document.getElementById('editIsBuilder').checked,
+                    is_programmer: document.getElementById('editIsProgrammer').checked,
+                    is_banned: document.getElementById('editIsBanned').checked,
+                    ban_reason: document.getElementById('editIsBanned').checked ? 
+                        document.getElementById('editBanReason').value.trim() || 'Не указана' : null
+                };
+                
+                const result = await supabaseRequest('players', 'PATCH', updates, {
+                    id: `eq.${editingUserId}`
+                });
+                
+                if (result.success) {
+                    showToast('Изменения сохранены', 'success');
+                    hideEditUserModal();
+                    loadAllUsers();
+                    
+                    // Если редактировали текущего пользователя - обновляем сессию
+                    if (currentUser && currentUser.id === editingUserId) {
+                        const userResult = await supabaseRequest('players', 'GET', null, {
+                            select: '*',
+                            id: `eq.${editingUserId}`
+                        });
+                        
+                        if (userResult.success && userResult.data.length > 0) {
+                            currentUser = userResult.data[0];
+                            localStorage.setItem('mc_forum_session', JSON.stringify({
+                                userId: currentUser.id,
+                                timestamp: Date.now()
+                            }));
+                            updateUI();
+                        }
+                    }
+                }
+            } catch (error) {
+                showToast(`Ошибка: ${error.message}`, 'error');
+            }
+        }
+        
+        // ========== СОЗДАНИЕ ПОСТОВ ==========
+        function showCreatePostModal() {
+            if (!currentUser || !currentUser.is_admin) {
+                showToast('Только администраторы могут создавать посты', 'error');
+                return;
+            }
+            
+            document.getElementById('createPostModal').classList.add('active');
+        }
+        
+        function hideCreatePostModal() {
+            document.getElementById('createPostModal').classList.remove('active');
+        }
+        
+        async function createPost() {
+            if (!currentUser || !currentUser.is_admin) return;
+            
+            const title = document.getElementById('postTitle').value.trim();
+            const content = document.getElementById('postContent').value.trim();
+            const category = document.getElementById('postCategory').value;
+            const pinPost = document.getElementById('pinPost').checked;
+            
+            if (!title || !content) {
+                showToast('Заполните заголовок и содержание', 'error');
+                return;
+            }
+            
+            try {
+                const postData = {
+                    title: title,
+                    content: content,
+                    author_id: currentUser.id,
+                    category: category,
+                    is_pinned: pinPost,
+                    created_at: new Date().toISOString()
+                };
+                
+                const result = await supabaseRequest('posts', 'POST', [postData]);
+                
+                if (result.success) {
+                    showToast('Пост успешно опубликован!', 'success');
+                    hideCreatePostModal();
+                    loadPosts();
+                    
+                    document.getElementById('postTitle').value = '';
+                    document.getElementById('postContent').value = '';
+                    document.getElementById('pinPost').checked = false;
+                }
+            } catch (error) {
+                showToast(`Ошибка: ${error.message}`, 'error');
+            }
+        }
+        
+        // ========== КОММЕНТАРИИ ==========
+        async function showComments(postId) {
+            currentPostId = postId;
+            const commentsContainer = document.getElementById(`comments-${postId}`);
+            
+            if (commentsContainer.classList.contains('hidden')) {
+                commentsContainer.classList.remove('hidden');
+                commentsContainer.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+                
+                try {
+                    const result = await supabaseRequest('comments', 'GET', null, {
+                        select: '*,players(*)',
+                        post_id: `eq.${postId}`,
+                        order: 'created_at.asc'
+                    });
+                    
+                    if (result.success && result.data) {
+                        commentsContainer.innerHTML = '';
+                        
+                        if (result.data.length === 0) {
+                            commentsContainer.innerHTML = '<p class="text-center">Нет комментариев</p>';
+                        } else {
+                            result.data.forEach(comment => {
+                                const author = comment.players || {};
+                                const commentDiv = document.createElement('div');
+                                commentDiv.className = 'comment';
+                                commentDiv.innerHTML = `
+                                    <div class="d-flex justify-between align-center mb-2">
+                                        <div>
+                                            <strong>${escapeHtml(author.nickname || 'Неизвестно')}</strong>
+                                            <span class="badge ${getUserBadgeClass(author)} btn-sm">
+                                                ${getUserRoleText(author)}
+                                            </span>
+                                        </div>
+                                        <div>
+                                            <small>${formatDate(comment.created_at)}</small>
+                                            ${currentUser && currentUser.is_admin ? `
+                                                <button class="btn btn-danger btn-sm ml-2" onclick="deleteComment('${comment.id}')">
+                                                    🗑️
+                                                </button>
+                                            ` : ''}
+                                        </div>
+                                    </div>
+                                    <p>${escapeHtml(comment.content)}</p>
+                                `;
+                                commentsContainer.appendChild(commentDiv);
+                            });
+                        }
+                        
+                        // Форма добавления комментария
+                        if (currentUser) {
+                            const formDiv = document.createElement('div');
+                            formDiv.className = 'mt-3';
+                            formDiv.innerHTML = `
+                                <textarea class="form-control" id="newComment-${postId}" rows="2" placeholder="Ваш комментарий..."></textarea>
+                                <button class="btn btn-success btn-sm mt-2" onclick="addComment('${postId}')">
+                                    💬 Отправить
+                                </button>
+                            `;
+                            commentsContainer.appendChild(formDiv);
+                        }
+                    }
+                } catch (error) {
+                    commentsContainer.innerHTML = '<p class="text-center error">Ошибка загрузки комментариев</p>';
+                }
+            } else {
+                commentsContainer.classList.add('hidden');
+            }
+        }
+        
+        async function addComment(postId) {
+            if (!currentUser) {
+                showToast('Войдите для комментирования', 'error');
+                return;
+            }
+            
+            const textarea = document.getElementById(`newComment-${postId}`);
+            const content = textarea.value.trim();
+            
+            if (!content) {
+                showToast('Введите комментарий', 'error');
+                return;
+            }
+            
+            try {
+                const result = await supabaseRequest('comments', 'POST', [{
+                    post_id: postId,
+                    author_id: currentUser.id,
+                    content: content,
+                    created_at: new Date().toISOString()
+                }]);
+                
+                if (result.success) {
+                    textarea.value = '';
+                    showComments(postId);
+                    showToast('Комментарий добавлен', 'success');
+                }
+            } catch (error) {
+                showToast(`Ошибка: ${error.message}`, 'error');
+            }
+        }
+        
+        async function deleteComment(commentId) {
+            if (!currentUser || !currentUser.is_admin) return;
+            
+            if (confirm('Удалить этот комментарий?')) {
+                try {
+                    const result = await supabaseRequest('comments', 'DELETE', null, {
+                        id: `eq.${commentId}`
+                    });
+                    
+                    if (result.success) {
+                        showToast('Комментарий удален', 'success');
+                        if (currentPostId) {
+                            showComments(currentPostId);
+                        }
+                    }
+                } catch (error) {
+                    showToast(`Ошибка: ${error.message}`, 'error');
+                }
+            }
+        }
+        
+        function getUserRoleText(user) {
+            if (user.is_admin) return 'Админ';
+            if (user.is_vip) return 'VIP';
+            if (user.is_moderator) return 'Модератор';
+            if (user.is_builder) return 'Билдер';
+            if (user.is_programmer) return 'Программист';
+            if (user.is_leader_opg_razezd) return 'Лидер ОПГ';
+            if (user.is_leader_opg_universam) return 'Лидер ОПГ';
+            if (user.is_governor) return 'Губернатор';
+            return 'Игрок';
+        }
+        
+        // ========== МОДАЛЬНЫЕ ОКНА ==========
+        function showLoginModal() {
+            document.getElementById('loginModal').classList.add('active');
+            document.getElementById('loginError').classList.add('hidden');
+        }
+        
+        function hideLoginModal() {
+            document.getElementById('loginModal').classList.remove('active');
+            document.getElementById('loginNickname').value = '';
+            document.getElementById('loginPassword').value = '';
+        }
+        
+        // ========== ИНИЦИАЛИЗАЦИЯ ==========
+        async function init() {
+            console.log('Initializing forum...');
+            
+            const session = localStorage.getItem('mc_forum_session');
+            if (session) {
+                try {
+                    const { userId } = JSON.parse(session);
+                    const result = await supabaseRequest('players', 'GET', null, {
+                        select: '*',
+                        id: `eq.${userId}`
+                    });
+                    
+                    if (result.success && result.data && result.data.length > 0) {
+                        currentUser = result.data[0];
+                    }
+                } catch (error) {
+                    console.error('Session check error:', error);
+                    localStorage.removeItem('mc_forum_session');
+                }
+            }
+            
+            updateUI();
+            
+            try {
+                await supabaseRequest('players', 'GET', null, { limit: 1 });
+                console.log('Supabase connection OK');
+            } catch (error) {
+                console.error('Supabase connection failed:', error);
+                showToast('Ошибка подключения к базе данных', 'error');
+            }
+        }
+        
+        // Запуск при загрузке
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
